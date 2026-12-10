@@ -24,11 +24,11 @@ autoload -Uz autoenv_chdir autoenv_check_and_run autoenv_check_and_exec
 # Normalize file path
 AUTOENV_AUTH_FILE=${AUTOENV_AUTH_FILE:A}
 
-mkdir -p ${AUTOENV_AUTH_FILE:h}
+[[ -d ${AUTOENV_AUTH_FILE:h} ]] || command mkdir -p -- ${AUTOENV_AUTH_FILE:h}
 
-# Create file it if it doesn't exist
+# The file lists which envfiles may run, so only the owner may read or write it
 if [[ ! -f $AUTOENV_AUTH_FILE ]]; then
-  touch $AUTOENV_AUTH_FILE
+  (umask 077; : >> $AUTOENV_AUTH_FILE)
 fi
 
 autoload -Uz add-zsh-hook

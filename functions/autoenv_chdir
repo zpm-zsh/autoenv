@@ -1,19 +1,18 @@
 #!/usr/bin/env zsh
 
 emulate -L zsh
-zmodload zsh/param/private
 
 # Guard against re-entry: if an envfile being sourced runs `cd` itself, the
 # chpwd hook would call us recursively. Skip while sourcing.
 [[ -n $AUTOENV_IN_ENVFILE ]] && return
 
 local IFS=/
-local old=( $(echo "$OLDPWD") )
-local new=( $(echo "$PWD") )
+local old=( ${(s:/:)OLDPWD} )
+local new=( ${(s:/:)PWD} )
 old=( ${old:#} ) # drop empty elements
 new=( ${new:#} )
 
-local concat=( $old $(echo "${new#$old}") ) # this may introduce empty elements
+local concat=( $old ${(s:/:)"${new#$old}"} ) # this may introduce empty elements
 concat=( ${concat[@]} ) # so we remove them
 while [[ ! "$concat" == "$new" ]]; do
 
@@ -21,7 +20,7 @@ while [[ ! "$concat" == "$new" ]]; do
     autoenv_check_and_exec "/$old/$AUTOENV_OUT_FILE" "/$old"
   fi
   old=( ${old[0,-2]} )
-  concat=( ${old} $(echo "${new#$old}") )
+  concat=( ${old} ${(s:/:)"${new#$old}"} )
   concat=( ${concat[@]} )
 done
 

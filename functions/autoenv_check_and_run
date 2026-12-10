@@ -17,13 +17,11 @@ echo -e "${c[yellow]}\"${c[red]}${c[bold]}$1${c[yellow]}\"${c[reset]}"
 echo
 echo -e "${c[green]}----------------${c[reset]}"
 
-if (( $+commands[bat] )); then
-  echo
-  bat --style='plain' -l bash --paging='never' "$1"
-else
-  echo -e "${c[green]}"
-  cat "$1"
-fi
+# The envfile is untrusted until approved: show control characters inertly
+# instead of letting them reach the terminal.
+echo
+bat --show-all --style='plain' -l bash --paging='never' "$1" 2>/dev/null \
+  || { echo -e "${c[green]}"; cat -v -- "$1"; }
 
 echo -e "${c[green]}----------------${c[reset]}"
 echo

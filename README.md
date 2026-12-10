@@ -4,7 +4,7 @@
 
 #### Autoenv automatically sources (known/whitelisted) `.in` and `.out` files.
 
-This plugin adds support for enter and leave events. By default `.in` files are used when entering a directory, and `.out` files when leaving a directory. And you can set variable `CLICOLOR=1` for enabling colored output.
+This plugin adds support for enter and leave events. By default `.in` files are used when entering a directory, and `.out` files when leaving a directory. Output is colored by default (colors come from the `zpm-zsh/colors` plugin); set `CLICOLOR=0` or `NO_COLOR` to disable it.
 
 The environment variables `$AUTOENV_IN_FILE` & `$AUTOENV_OUT_FILE` can be used
 to override the default values for the file names of `.in` & `.out` respectively.
